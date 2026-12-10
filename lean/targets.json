@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121920-E1E4-BarkerA181270BinaryGramIncreasingRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $2\\times n$ binary matrices $M$ whose rows are in strictly increasing lexicographic order and whose modulo-two Gram matrix $MM^{\\mathsf T}\\bmod 2$ also has rows in strictly increasing lexicographic order. Does the following recurrence hold for every integer $n>4$?\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+          "title": "Barker’s recurrence conjecture for OEIS A181270",
+          "value": "The proposed recurrence would determine all counts from width five onward from the first four counts."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $2\\times n$ 二元矩阵 $M$ 的个数。$M$ 的两行按字典序严格递增，模 $2$ 的 Gram 矩阵 $MM^{\\mathsf T}\\bmod 2$ 的两行也按字典序严格递增。对每个整数 $n>4$，下列递推式是否都成立？\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+          "title": "Barker 的 OEIS A181270 递推猜想",
+          "value": "这条递推式一旦成立，前四项计数就能确定宽度至少为五时的全部计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A181270, FORMULA, the recurrence in Colin Barker’s conjecture block dated March 27, 2018. The entry heading defines the count, OFFSET is 1,2, and EXAMPLE illustrates the row order.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin contributed the counting sequence in 2010. Václav Kotěšovec recorded the empirical closed form in 2012. Colin Barker proposed the recurrence in 2018. The cited TrureTuring theorem result proves it for all widths at least five for the same matrix count.",
+        "revision": "c3fa7a76e34f63a5cf89939fbdca3cad753f27e8",
+        "sha256": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664"
+      },
+      "state": "preparing",
+      "target_digest": "b07404fd9b1c1ab2e9b39c1f135c0590eb93c9cf50e3cc627ed702763677c9af"
+    }
+  }
 }

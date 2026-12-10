@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The counting function may also be evaluated at width zero. The sequence and all recurrence indices used here are positive.",
+      "clause": "binary-matrix-count",
+      "conclusion": "The cardinality counts exactly the matrices passing both tests, with one enumeration point per matrix.",
+      "definitions": "An element of Fin n → Bool × Bool stores the two bits in each indexed column. This is a bijective encoding of the source matrices.",
+      "dependencies": "Finite function enumeration and Finset.filter supply the cardinality. The Boolean tests decide the two defining relations.",
+      "hypotheses": "The input-row and Gram-row comparisons both occur in the filter. Binary entries and the number of rows are part of the domain.",
+      "nonvacuity": "The OEIS width-three example has input rows 011 and 101 and Gram rows 01 and 10, so it belongs to the filter.",
+      "quantifiers": "At every positive width the definition considers every ordered binary two-row matrix of that width.",
+      "scope_and_credit": "The source definition belongs to the Hardin entry at line 131. Barker conjectured a relation among these counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal rows fail the strict comparison. A proper-prefix comparison cannot occur between two rows of length n.",
+      "clause": "strict-input-row-order",
+      "conclusion": "The first input row must precede the second in lexicographic order, as required by the frozen statement.",
+      "definitions": "The two List.ofFn expressions read the first and second components in Fin index order. The Boolean strict order has false below true.",
+      "dependencies": "The definition uses Mathlib List.Lex and indexed list construction. The comparator is the decidable Boolean order.",
+      "hypotheses": "The two input lists have the same length. The first unequal bit pair determines the strict comparison.",
+      "nonvacuity": "In the width-three example, 011 precedes 101 at the first column. Trailing zeros can extend that example to width five.",
+      "quantifiers": "The comparison is applied to the first and second row of every matrix being counted.",
+      "scope_and_credit": "This is the input-row condition in the A181270 heading, with the lexicographic interpretation illustrated by the entry example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The XOR fold begins at false, the zero in the field. Both off-diagonal positions use the same cross-product by symmetry.",
+      "clause": "binary-gram-product",
+      "conclusion": "The triple is (p, q, r) with p = x dot x, q = x dot y = y dot x, and r = y dot y. It represents the symmetric two-by-two Gram matrix.",
+      "definitions": "Conjunction multiplies bits and XOR adds bits in the two-element field. The stored entries are the two self-products and the shared cross-product.",
+      "dependencies": "Only Boolean conjunction and XOR are needed to compute the Gram entries. The recurrence coefficients are outside this field calculation.",
+      "hypotheses": "With binary entries, the parity of each ordinary integer dot product equals its dot product over the field of two elements.",
+      "nonvacuity": "For the example 011 and 101, both self-products are even and the cross-product is odd, giving the Gram rows 01 and 10.",
+      "quantifiers": "Every matrix in the counting domain gets its own Gram matrix, computed across its n columns.",
+      "scope_and_credit": "This realizes M*Mtranspose (mod 2) in Hardin’s heading and example, including the transpose on the second factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied Gram rows are excluded. Equal first entries move the comparison to the second entries in these length-two lists.",
+      "clause": "strict-gram-row-order",
+      "conclusion": "The top Gram row must precede the bottom Gram row lexicographically, matching the increasing direction in A181270.",
+      "definitions": "The projections form [p, q] and [q, r], the top and bottom rows of the symmetric Gram matrix in column order.",
+      "dependencies": "The comparison depends on the binary dot products and Mathlib List.Lex. It uses the same bit order as the input comparison.",
+      "hypotheses": "The order is strict with 0 below 1. Passing this test is required together with the separate input-row test.",
+      "nonvacuity": "The entry’s example gives Gram rows 01 and 10, which pass strictly at the first digit.",
+      "quantifiers": "Both Gram rows are compared for each candidate matrix using the Gram entries of that same matrix.",
+      "scope_and_credit": "A181270 line 131 requires increasing Gram rows. A181278 line 131 requires decreasing Gram rows and defines a separate count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first allowed recurrence width, the indices are 5, 4, 3, and 2. No width-zero term is used.",
+      "clause": "sequence-offset",
+      "conclusion": "Defining a count at all natural widths preserves the source indexing on every width used by the proposition.",
+      "definitions": "A181270 has offset 1,2. Its first displayed term, 1, belongs to width one.",
+      "dependencies": "The index correspondence uses natural width and the lower bound on n. No initial value is supplied as a Lean hypothesis.",
+      "hypotheses": "The recurrence guard is 5 ≤ n. It forces every referenced width n, n − 1, n − 2, and n − 3 to be positive.",
+      "nonvacuity": "The one-column matrix with top bit zero and bottom bit one has Gram rows 00 and 01 and is counted at width one.",
+      "quantifiers": "Widths for the OEIS sequence are positive integers, represented by the positive part of the Lean natural domain.",
+      "scope_and_credit": "The offset is from line 184 of Hardin’s entry. The source’s first listed values provide index checks for this audit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width five is included, and width four is excluded. At width four the displayed counts give 60 on the moved-term left and 52 on the right.",
+      "clause": "universal-width-threshold",
+      "conclusion": "The displayed identity is asserted at every allowed width, including widths beyond the tabulated values.",
+      "definitions": "The quantified variable n remains the number of columns used in all four counts.",
+      "dependencies": "The equivalence of n > 4 and 5 ≤ n uses discreteness of the width domain. All backward indices are ordinary predecessors under the guard.",
+      "hypotheses": "The lower bound is the only external hypothesis. The row and Gram conditions are inside the definition of the count.",
+      "nonvacuity": "The hypothesis is met at n = 5. At that width the source data give 188 + 16 × 2 = 4 × 44 + 4 × 11 = 220.",
+      "quantifiers": "The proposition is universal in n. The natural guard 5 ≤ n selects precisely the integer widths satisfying n > 4.",
+      "scope_and_credit": "The range is Barker’s A181270 FORMULA line 247. The threshold n > 3 printed in A181278 belongs to its distinct conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficients on the n − 1 and n − 2 terms are both 4. The negative coefficient −16 belongs only to n − 3.",
+      "clause": "integer-recurrence",
+      "conclusion": "Adding 16 times the count at n − 3 to both sides gives the Lean equation. Casting to integers and subtracting reverses the step.",
+      "definitions": "All terms are cardinalities. The displayed subtraction is integer subtraction, as specified in the frozen assumptions.",
+      "dependencies": "The order-preserving natural-to-integer embedding is injective, so equality of the sums in natural arithmetic is equivalent to equality after casting.",
+      "hypotheses": "The guard ensures natural subtraction in the indices has its ordinary meaning. The equality uses addition and multiplication of natural counts.",
+      "nonvacuity": "The listed first allowed instance gives 188 + 32 = 176 + 44. The instance checks the signs and shifts at the boundary.",
+      "quantifiers": "The same four sequence values appear for each n satisfying the universal natural-width guard.",
+      "scope_and_credit": "The positive universal identity is Barker’s recurrence. The fixed TrureTuring result directly proves this proposition for the same count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44b32e85abb0db2866881c76d21187e147604117bd64805f46c0c404b3acdf4d",
+  "repository": "lean4human/L4H-20261210-121920-E1E4-BarkerA181270BinaryGramIncreasingRecurrence",
+  "reviewer_operation": "site-review-pyV1lLfAH3SsJ4SZ8_WRLADv2z1uuyl2B_R2m8izZ5k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading, OFFSET and example fix the two-row binary count and both strict row tests. The FORMULA block fixes the complete universal width range, all three backward shifts, and each coefficient and sign. The decoded English text matches frozen README lines 5–15, and the Chinese text preserves the same conditions and recurrence. The Target encodes the count literally and expresses the integer recurrence by moving its lone negative term to the other side. The other formula in the same A181270 conjecture block is the generating function, equivalent to the recurrence together with the first four displayed counts. The A181278 range and Gram order belong to a distinct count and are outside this target.",
+  "source_digest": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664",
+  "target_id": "proposition"
+}

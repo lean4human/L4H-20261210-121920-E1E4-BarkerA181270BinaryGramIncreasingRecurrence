@@ -24,6 +24,30 @@
           "value": "这条递推式一旦成立，前四项计数就能确定宽度至少为五时的全部计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The entry starts at n = 1. At n = 5 the backwards indices are 4, 3 and 2. At n = 4 the moved equation would read 60 = 52, so the strict threshold is substantive.",
+        "correspondence": {
+          "conclusion": "At every eligible width, the count at n plus sixteen times the count at n − 3 equals four times the count at n − 1 plus four times the count at n − 2.",
+          "correspondence": "The finite count uses the literal row and parity conditions. Integer transposition of the negative term and injectivity of the natural-to-integer cast identify the two equations.",
+          "definitions": "An ordered list of Boolean column pairs represents a binary two-row matrix. Two strict list comparisons test the input rows and the rows reconstructed from the three symmetric Gram entries.",
+          "hypotheses": "The universal recurrence applies when the natural width is at least five. The input and Gram row conditions determine membership in the finite count.",
+          "reviewer": "site-review-pyV1lLfAH3SsJ4SZ8_WRLADv2z1uuyl2B_R2m8izZ5k",
+          "scope": "This target is the A181270 recurrence dated March 27, 2018. The A181270 generating function is equivalent given the listed first four terms. A181278 uses a different Gram-row order and an earlier recurrence threshold.",
+          "source_statement": "OEIS A181270 FORMULA lines 243–249 attribute the recurrence for n > 4 to Colin Barker. Its count is defined in the heading and its offset and examples are in the same entry."
+        },
+        "dependencies": "The target uses Mathlib finite enumeration, list lexicographic order, and Boolean parity. It assumes no recurrence or auxiliary formula. The registered upstream declaration is used in the separate solution.",
+        "domains": "Matrix entries are binary and widths are positive integers in the entry. Lean encodes matrices with finite functions and uses natural cardinalities. The square Gram matrix is computed over the two-element field.",
+        "evidence": {
+          "audit_sha256": "45a9a02b557efe990e4ff4960fc397e1dde8378a2181f80f69b0f204cb987364",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44b32e85abb0db2866881c76d21187e147604117bd64805f46c0c404b3acdf4d"
+        },
+        "nonvacuity": "Width five satisfies the guard. Padding the width-three example on the right with two zero columns preserves its two strict comparisons and its Gram product.",
+        "preparer": "site-publication-c3fa7a76e34f63a5cf89939fbdca3cad753f27e8",
+        "reviewer": "site-review-pyV1lLfAH3SsJ4SZ8_WRLADv2z1uuyl2B_R2m8izZ5k",
+        "source_sha256": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664",
+        "target_digest": "b07404fd9b1c1ab2e9b39c1f135c0590eb93c9cf50e3cc627ed702763677c9af"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "c3fa7a76e34f63a5cf89939fbdca3cad753f27e8",
         "sha256": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b07404fd9b1c1ab2e9b39c1f135c0590eb93c9cf50e3cc627ed702763677c9af"
     }
   }

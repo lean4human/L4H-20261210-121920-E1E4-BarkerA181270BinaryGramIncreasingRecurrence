@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $2\\times n$ binary matrices $M$",
+      "id": "binary-matrix-count",
+      "lean_fragment": "private def a181270 (n : Nat) : Nat :=\n  (Finset.univ.filter fun m : Fin n → Bool × Bool =>\n    rowsIncreasing m ∧ gramIncreasing (gram m)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compare rows from the first column onward, with $0<1$.",
+      "id": "strict-input-row-order",
+      "lean_fragment": "private def rowsIncreasing {n : Nat} (m : Fin n → Column) : Prop :=\n  List.Lex (· < ·) (List.ofFn fun i => (m i).1) (List.ofFn fun i => (m i).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Compute each entry of $MM^{\\mathsf T}$ in $\\mathbb{F}_2$, then view it as $0$ or $1$ for comparison.",
+      "id": "binary-gram-product",
+      "lean_fragment": "(List.ofFn fun i => x i && y i).foldr Bool.xor false\n\n/-- The independent entries of the symmetric binary Gram matrix in order (p, q, r). -/\nprivate def gram {n : Nat} (m : Fin n → Column) : Triple :=\n  let x := fun i => (m i).1\n  let y := fun i => (m i).2\n  (dot x x, dot x y, dot y y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose modulo-two Gram matrix $MM^{\\mathsf T}\\bmod 2$ also has rows in strictly increasing lexicographic order.",
+      "id": "strict-gram-row-order",
+      "lean_fragment": "private def gramIncreasing (t : Triple) : Prop :=\n  List.Lex (· < ·) [t.1, t.2.1] [t.2.1, t.2.2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$.",
+      "id": "sequence-offset",
+      "lean_fragment": "private def a181270 (n : Nat) : Nat :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n>4$?",
+      "id": "universal-width-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : Nat, 5 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "a181270 n + 16 * a181270 (n - 3) =\n      4 * a181270 (n - 1) + 4 * a181270 (n - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c3fa7a76e34f63a5cf89939fbdca3cad753f27e8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the full recurrence for every width at least five and spells out the two strict row tests and the modulo-two Gram calculation.",
+      "credit": "R. H. Hardin contributed the sequence in 2010. Václav Kotěšovec gave the empirical closed form in 2012. Colin Barker proposed the recurrence in 2018. The fixed TrureTuring theorem proves the recurrence.",
+      "motivation": "The recurrence would determine all counts from width five onward from the first four values of the binary matrix count.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $2\\times n$ binary matrices $M$ whose rows are in strictly increasing lexicographic order and whose modulo-two Gram matrix $MM^{\\mathsf T}\\bmod 2$ also has rows in strictly increasing lexicographic order. Does the following recurrence hold for every integer $n>4$?\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+      "title": "Barker’s recurrence conjecture for OEIS A181270"
+    },
+    "zh": {
+      "contribution": "冻结目标覆盖每个至少为五的宽度，并明确按字典序比较原矩阵及模二 Gram 矩阵的两行。",
+      "credit": "R. H. Hardin 于 2010 年提交数列，Václav Kotěšovec 于 2012 年给出经验闭式，Colin Barker 于 2018 年提出递推猜想。TrureTuring 固定版本的定理证明了该递推。",
+      "motivation": "这条递推若成立，给定前四项就能确定从宽度五开始的所有二元矩阵计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $2\\times n$ 二元矩阵 $M$ 的个数。$M$ 的两行按字典序严格递增，模 $2$ 的 Gram 矩阵 $MM^{\\mathsf T}\\bmod 2$ 的两行也按字典序严格递增。对每个整数 $n>4$，下列递推式是否都成立？\n\n$$a(n)=4a(n-1)+4a(n-2)-16a(n-3).$$",
+      "title": "Barker 的 OEIS A181270 递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121920-E1E4-BarkerA181270BinaryGramIncreasingRecurrence",
+  "review_scope": {
+    "boundary_cases": "The entry starts at n = 1. At n = 5 the backwards indices are 4, 3 and 2. At n = 4 the moved equation would read 60 = 52, so the strict threshold is substantive.",
+    "correspondence": {
+      "conclusion": "At every eligible width, the count at n plus sixteen times the count at n − 3 equals four times the count at n − 1 plus four times the count at n − 2.",
+      "correspondence": "The finite count uses the literal row and parity conditions. Integer transposition of the negative term and injectivity of the natural-to-integer cast identify the two equations.",
+      "definitions": "An ordered list of Boolean column pairs represents a binary two-row matrix. Two strict list comparisons test the input rows and the rows reconstructed from the three symmetric Gram entries.",
+      "hypotheses": "The universal recurrence applies when the natural width is at least five. The input and Gram row conditions determine membership in the finite count.",
+      "reviewer": "site-review-pyV1lLfAH3SsJ4SZ8_WRLADv2z1uuyl2B_R2m8izZ5k",
+      "scope": "This target is the A181270 recurrence dated March 27, 2018. The A181270 generating function is equivalent given the listed first four terms. A181278 uses a different Gram-row order and an earlier recurrence threshold.",
+      "source_statement": "OEIS A181270 FORMULA lines 243–249 attribute the recurrence for n > 4 to Colin Barker. Its count is defined in the heading and its offset and examples are in the same entry."
+    },
+    "dependencies": "The target uses Mathlib finite enumeration, list lexicographic order, and Boolean parity. It assumes no recurrence or auxiliary formula. The registered upstream declaration is used in the separate solution.",
+    "domains": "Matrix entries are binary and widths are positive integers in the entry. Lean encodes matrices with finite functions and uses natural cardinalities. The square Gram matrix is computed over the two-element field.",
+    "nonvacuity": "Width five satisfies the guard. Padding the width-three example on the right with two zero columns preserves its two strict comparisons and its Gram product.",
+    "preparer": "site-publication-c3fa7a76e34f63a5cf89939fbdca3cad753f27e8",
+    "reviewer": "site-review-pyV1lLfAH3SsJ4SZ8_WRLADv2z1uuyl2B_R2m8izZ5k",
+    "source_sha256": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664",
+    "target_digest": "b07404fd9b1c1ab2e9b39c1f135c0590eb93c9cf50e3cc627ed702763677c9af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A181270, FORMULA, the recurrence in Colin Barker’s conjecture block dated March 27, 2018. The entry heading defines the count, OFFSET is 1,2, and EXAMPLE illustrates the row order.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin contributed the counting sequence in 2010. Václav Kotěšovec recorded the empirical closed form in 2012. Colin Barker proposed the recurrence in 2018. The cited TrureTuring theorem result proves it for all widths at least five for the same matrix count.",
+    "revision": "c3fa7a76e34f63a5cf89939fbdca3cad753f27e8",
+    "sha256": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664"
+  },
+  "source_digest": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664",
+  "sources": {
+    "README.md": {
+      "sha256": "c0c608300c076a6b34985f7316ae42a834a230421a0412253449b493e7377664"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- OEIS A181270. Counting definitions follow BarkerBinaryGramIncreasingRecurrence.lean\n   in TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4. -/\n\nprivate abbrev Column := Bool × Bool\nprivate abbrev Triple := Bool × Bool × Bool\n\nprivate def rowsIncreasing {n : Nat} (m : Fin n → Column) : Prop :=\n  List.Lex (· < ·) (List.ofFn fun i => (m i).1) (List.ofFn fun i => (m i).2)\n\nprivate instance {n : Nat} (m : Fin n → Column) : Decidable (rowsIncreasing m) :=\n  inferInstanceAs (Decidable (List.Lex (· < ·) _ _))\n\n/-- The binary dot product, using conjunction for multiplication and XOR for addition in F₂. -/\nprivate def dot {n : Nat} (x y : Fin n → Bool) : Bool :=\n  (List.ofFn fun i => x i && y i).foldr Bool.xor false\n\n/-- The independent entries of the symmetric binary Gram matrix in order (p, q, r). -/\nprivate def gram {n : Nat} (m : Fin n → Column) : Triple :=\n  let x := fun i => (m i).1\n  let y := fun i => (m i).2\n  (dot x x, dot x y, dot y y)\n\nprivate def gramIncreasing (t : Triple) : Prop :=\n  List.Lex (· < ·) [t.1, t.2.1] [t.2.1, t.2.2]\n\nprivate instance (t : Triple) : Decidable (gramIncreasing t) :=\n  inferInstanceAs (Decidable (List.Lex (· < ·) _ _))\n\n/-- The number of binary 2-by-n matrices with strictly increasing input and Gram rows. -/\nprivate def a181270 (n : Nat) : Nat :=\n  (Finset.univ.filter fun m : Fin n → Bool × Bool =>\n    rowsIncreasing m ∧ gramIncreasing (gram m)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, 5 ≤ n →\n    a181270 n + 16 * a181270 (n - 3) =\n      4 * a181270 (n - 1) + 4 * a181270 (n - 2)\n",
+    "state": "preparing",
+    "target_digest": "b07404fd9b1c1ab2e9b39c1f135c0590eb93c9cf50e3cc627ed702763677c9af"
+  },
+  "target_id": "proposition"
+}
